@@ -8,7 +8,7 @@ terraform {
 
   backend "azurerm" {
     resource_group_name  = "OT-RG"
-    storage_account_name = "OT-Tests-tfstate"
+    storage_account_name = "ot-test-tfstate"
     container_name       = "tfstate"
     key                  = "azure-terraform-vm.tfstate"
     use_azuread_auth     = true
