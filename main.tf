@@ -7,12 +7,12 @@ terraform {
   }
 
   backend "azurerm" {
-    resource_group_name  = "OT-RG"
-    storage_account_name = "ot-test-tfstate"
-    container_name       = "tfstate"
-    key                  = "azure-terraform-vm.tfstate"
-    use_azuread_auth     = true
-  }
+  resource_group_name  = "OT-RG"
+  storage_account_name = "ottfteststate01"
+  container_name       = "tfstate"
+  key                  = "hub-spoke.tfstate"
+  use_azuread_auth     = true
+}
 }
 
 provider "azurerm" {
