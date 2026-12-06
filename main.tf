@@ -82,7 +82,7 @@ resource "azurerm_subnet" "spoke1_workload" {
   virtual_network_name = azurerm_virtual_network.spoke1.name
 
   address_prefixes = [
-    "10.1.1.0/24"
+    "10.1.1.0/25"
   ]
 }
 
