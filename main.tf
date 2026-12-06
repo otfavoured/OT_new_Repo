@@ -5,11 +5,20 @@ terraform {
       version = "~> 4.0"
     }
   }
+
+  backend "azurerm" {
+    resource_group_name  = "OT-RG"
+    storage_account_name = "OT-Tests-tfstate"
+    container_name       = "tfstate"
+    key                  = "azure-terraform-vm.tfstate"
+    use_azuread_auth     = true
+  }
 }
 
 provider "azurerm" {
   features {}
 }
+
 
 # ---------------------------------------------------
 # EXISTING RESOURCE GROUP
@@ -34,7 +43,7 @@ resource "azurerm_virtual_network" "hub" {
 
   tags = {
     environment = "lab"
-    network      = "hub"
+    network     = "hub"
   }
 }
 
@@ -63,7 +72,7 @@ resource "azurerm_virtual_network" "spoke1" {
 
   tags = {
     environment = "lab"
-    network      = "spoke"
+    network     = "spoke"
   }
 }
 
@@ -92,7 +101,7 @@ resource "azurerm_virtual_network" "spoke2" {
 
   tags = {
     environment = "lab"
-    network      = "spoke"
+    network     = "spoke"
   }
 }
 
@@ -168,9 +177,9 @@ resource "azurerm_private_dns_zone" "internal" {
 # ---------------------------------------------------
 
 resource "azurerm_private_dns_zone_virtual_network_link" "hub_dns_link" {
-  name                  = "hub-dns-link"
-  private_dns_zone_id = azurerm_private_dns_zone.internal.id
-  virtual_network_id    = azurerm_virtual_network.hub.id
+  name                 = "hub-dns-link"
+  private_dns_zone_id  = azurerm_private_dns_zone.internal.id
+  virtual_network_id   = azurerm_virtual_network.hub.id
   registration_enabled = true
 }
 
@@ -179,15 +188,15 @@ resource "azurerm_private_dns_zone_virtual_network_link" "hub_dns_link" {
 # ---------------------------------------------------
 
 resource "azurerm_private_dns_zone_virtual_network_link" "spoke1_dns_link" {
-  name                  = "spoke1-dns-link"
-  private_dns_zone_id = azurerm_private_dns_zone.internal.id
-  virtual_network_id    = azurerm_virtual_network.spoke1.id
+  name                 = "spoke1-dns-link"
+  private_dns_zone_id  = azurerm_private_dns_zone.internal.id
+  virtual_network_id   = azurerm_virtual_network.spoke1.id
   registration_enabled = false
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "spoke2_dns_link" {
-  name                  = "spoke2-dns-link"
-  private_dns_zone_id = azurerm_private_dns_zone.internal.id
-  virtual_network_id    = azurerm_virtual_network.spoke2.id
+  name                 = "spoke2-dns-link"
+  private_dns_zone_id  = azurerm_private_dns_zone.internal.id
+  virtual_network_id   = azurerm_virtual_network.spoke2.id
   registration_enabled = false
 }
