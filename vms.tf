@@ -14,9 +14,8 @@ resource "azurerm_linux_virtual_machine" "spoke1_vm" {
   name                = "vm-spoke1-test"
   location            = data.azurerm_resource_group.ot_rg.location
   resource_group_name = data.azurerm_resource_group.ot_rg.name
-  size                = "Standard_B1s"
-
-  admin_username = "azureuser"
+  size                = "Standard_B2s_v2"
+  admin_username      = "azureuser"
 
   network_interface_ids = [
     azurerm_network_interface.spoke1_vm_nic.id
@@ -57,7 +56,7 @@ resource "azurerm_linux_virtual_machine" "spoke2_vm" {
   name                = "vm-spoke2-test"
   location            = data.azurerm_resource_group.ot_rg.location
   resource_group_name = data.azurerm_resource_group.ot_rg.name
-  size                = "Standard_B1s"
+  size                = "Standard_B2s_v2"
 
   admin_username = "azureuser"
 
