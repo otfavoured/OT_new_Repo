@@ -41,7 +41,7 @@ jobs:
         uses: hashicorp/setup-terraform@v3
 
       - name: Terraform Format Check
-        run: terraform fmt -check
+        run: terraform fmt -check -recursive
 
       - name: Terraform Init
         run: terraform init
@@ -52,6 +52,4 @@ jobs:
       - name: Terraform Plan
         run: terraform plan -out=tfplan
 
-      - name: Terraform Apply
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        run: terraform apply -auto-approve tfplan
+   
