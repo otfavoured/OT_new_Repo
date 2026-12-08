@@ -177,7 +177,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "hub_dns_link" {
 # ---------------------------------------------------
 
 resource "azurerm_private_dns_zone_virtual_network_link" "spoke1_dns_link" {
-  name                  = "spoke1-dns-link"
+  name                  = "to-spoke1"
   resource_group_name   = data.azurerm_resource_group.ot_rg.name
   private_dns_zone_name = azurerm_private_dns_zone.internal.name
   virtual_network_id    = module.spoke1.vnet_id
@@ -191,7 +191,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "spoke1_dns_link" {
 # ---------------------------------------------------
 
 resource "azurerm_private_dns_zone_virtual_network_link" "spoke2_dns_link" {
-  name                  = "spoke2-dns-link"
+  name                  = "to-spoke2"
   resource_group_name   = data.azurerm_resource_group.ot_rg.name
   private_dns_zone_name = azurerm_private_dns_zone.internal.name
   virtual_network_id    = module.spoke2.vnet_id
