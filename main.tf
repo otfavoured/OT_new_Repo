@@ -163,14 +163,12 @@ resource "azurerm_private_dns_zone" "internal" {
 # ---------------------------------------------------
 
 resource "azurerm_private_dns_zone_virtual_network_link" "hub_dns_link" {
-  name                  = "hub-dns-link"
-  resource_group_name   = data.azurerm_resource_group.ot_rg.name
-  private_dns_zone_name = azurerm_private_dns_zone.internal.name
-  virtual_network_id    = azurerm_virtual_network.hub.id
+  name                = "hub-dns-link"
+  private_dns_zone_id = azurerm_private_dns_zone.internal.id
+  virtual_network_id  = azurerm_virtual_network.hub.id
 
   registration_enabled = true
 }
-
 
 # ---------------------------------------------------
 # LINK PRIVATE DNS ZONE TO SPOKE 1
@@ -178,8 +176,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "hub_dns_link" {
 
 resource "azurerm_private_dns_zone_virtual_network_link" "spoke1_dns_link" {
   name                  = "to-spoke1"
-  resource_group_name   = data.azurerm_resource_group.ot_rg.name
-  private_dns_zone_name = azurerm_private_dns_zone.internal.name
+  private_dns_zone_id   = azurerm_private_dns_zone.internal.id
   virtual_network_id    = module.spoke1.vnet_id
 
   registration_enabled = true
@@ -192,8 +189,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "spoke1_dns_link" {
 
 resource "azurerm_private_dns_zone_virtual_network_link" "spoke2_dns_link" {
   name                  = "to-spoke2"
-  resource_group_name   = data.azurerm_resource_group.ot_rg.name
-  private_dns_zone_name = azurerm_private_dns_zone.internal.name
+  private_dns_zone_id   = azurerm_private_dns_zone.internal.id
   virtual_network_id    = module.spoke2.vnet_id
 
   registration_enabled = true
