@@ -6,12 +6,12 @@ terraform {
     }
   }
 
-  backend "azurerm" {
-    resource_group_name  = "OT-RG"
-    storage_account_name = "ottfteststate01"
-    container_name       = "tfstate"
-    key                  = "hub-spoke.tfstate"
-    use_azuread_auth     = true
+  cloud {
+    organization = "otfavoured"
+
+    workspaces {
+      name = "OT_PROD"
+    }
   }
 }
 
@@ -175,9 +175,9 @@ resource "azurerm_private_dns_zone_virtual_network_link" "hub_dns_link" {
 # ---------------------------------------------------
 
 resource "azurerm_private_dns_zone_virtual_network_link" "spoke1_dns_link" {
-  name                  = "to-spoke1"
-  private_dns_zone_id   = azurerm_private_dns_zone.internal.id
-  virtual_network_id    = module.spoke1.vnet_id
+  name                = "to-spoke1"
+  private_dns_zone_id = azurerm_private_dns_zone.internal.id
+  virtual_network_id  = module.spoke1.vnet_id
 
   registration_enabled = true
 }
@@ -188,9 +188,9 @@ resource "azurerm_private_dns_zone_virtual_network_link" "spoke1_dns_link" {
 # ---------------------------------------------------
 
 resource "azurerm_private_dns_zone_virtual_network_link" "spoke2_dns_link" {
-  name                  = "to-spoke2"
-  private_dns_zone_id   = azurerm_private_dns_zone.internal.id
-  virtual_network_id    = module.spoke2.vnet_id
+  name                = "to-spoke2"
+  private_dns_zone_id = azurerm_private_dns_zone.internal.id
+  virtual_network_id  = module.spoke2.vnet_id
 
   registration_enabled = true
 }
