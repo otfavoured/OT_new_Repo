@@ -6,12 +6,12 @@ terraform {
     }
   }
 
-  backend "azurerm" {
-    resource_group_name  = "OT-RG"
-    storage_account_name = "ottfteststate01"
-    container_name       = "tfstate"
-    key                  = "hub-spoke.tfstate"
-    use_azuread_auth     = true
+  cloud {
+    organization = "otfavoured"
+
+    workspaces {
+      name = "OT_PROD"
+    }
   }
 }
 
